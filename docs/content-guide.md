@@ -82,8 +82,9 @@ day it starts, then moves to **Past talks, conferences & events** by itself
   (`"May 2026"`) or for a series (`"2019 - 2021"`).
 - `endDate` records when a series ended. It is not displayed and does not
   affect the Upcoming/Past split.
-- `link` makes the title a link. `image` is optional; most upcoming entries
-  have none and get one once there is a photo or share image to use.
+- `link` makes the title a link. `image` is optional, and only past entries
+  show it: an upcoming entry can carry one already, and it appears when the
+  entry moves down to Past.
 - Reuse the role wording already in the file (Speaker, Panel speaker, Host,
   Co-host, Co-organiser, Mentor, Advisor, Expert Invitee, Guest speaker).
 

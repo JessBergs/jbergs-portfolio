@@ -15,6 +15,8 @@ const imageSrc = (image: string) => `${import.meta.env.BASE_URL}${image.replace(
 
 const EventRow = ({ event, upcoming }: { event: Event; upcoming: boolean }) => {
   const meta = [event.org, event.place, event.note].filter(Boolean).join(', ')
+  // Thumbnails show on past entries only; an upcoming entry's image appears once it moves down.
+  const image = upcoming ? undefined : event.image
   const title = event.link ? (
     <a className="event-row__title" href={event.link} target="_blank" rel="noopener noreferrer">
       {event.title}
@@ -23,11 +25,11 @@ const EventRow = ({ event, upcoming }: { event: Event; upcoming: boolean }) => {
     <span className="event-row__title">{event.title}</span>
   )
   return (
-    <li className={`event-row${event.image ? ' event-row--media' : ''}`}>
+    <li className={`event-row${image ? ' event-row--media' : ''}`}>
       <span className="event-row__date">{formatWhen(event, upcoming)}</span>
-      {event.image && (
+      {image && (
         <span className="event-row__media">
-          <img src={imageSrc(event.image)} alt="" loading="lazy" />
+          <img src={imageSrc(image)} alt="" loading="lazy" />
         </span>
       )}
       <span className="event-row__text">
