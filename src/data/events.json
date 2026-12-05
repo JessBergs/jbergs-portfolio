@@ -25,7 +25,8 @@
     "org": "SASH",
     "place": "Singapore",
     "date": "2026-12-03",
-    "link": "https://www.aisafety.sg/"
+    "link": "https://www.aisafety.sg/",
+    "image": "/images/sash-symposium-2026.png"
   },
   {
     "id": "neurips-meta-agents-panel-2026",
