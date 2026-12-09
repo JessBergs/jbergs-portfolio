@@ -4,6 +4,7 @@ import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import CoffeeChat from './pages/CoffeeChat'
+import ChatWithJess from './pages/ChatWithJess'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import TaispTips from './pages/TaispTips'
@@ -11,12 +12,13 @@ import TaisReadingRecs from './pages/TaisReadingRecs'
 
 // Routes to emit as static HTML so bots (e.g. Google's OAuth branding review)
 // and direct loads get real content, not an empty SPA shell.
-const PRERENDER_LINKS = new Set(['/', '/coffee-chat', '/coffee-chat-with-jess', '/privacy', '/terms', '/taisp-tips', '/tais-reading-recs'])
+const PRERENDER_LINKS = new Set(['/', '/coffee-chat', '/coffee-chat-with-jess', '/chat-with-jess', '/privacy', '/terms', '/taisp-tips', '/tais-reading-recs'])
 
 const TITLES: Record<string, string> = {
   '/': 'Jess Bergs | Portfolio',
   '/coffee-chat': 'Coffee chat with Jess | Jess Bergs',
   '/coffee-chat-with-jess': 'Coffee chat with Jess | Jess Bergs',
+  '/chat-with-jess': 'Chat with Jess | Jess Bergs',
   '/privacy': 'Privacy policy — workflows | Jess Bergs',
   '/terms': 'Terms of service — workflows | Jess Bergs',
   '/taisp-tips': 'Jess’ TAISP Tips | Jess Bergs',
@@ -42,6 +44,7 @@ export async function prerender(data: { url?: string } = {}) {
           <Route index element={<Home />} />
           <Route path="/coffee-chat" element={<CoffeeChat />} />
           <Route path="/coffee-chat-with-jess" element={<CoffeeChat />} />
+          <Route path="/chat-with-jess" element={<ChatWithJess />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/taisp-tips" element={<TaispTips />} />
