@@ -48,6 +48,14 @@
     "image": "/images/neurips-ai-safety-social-2026.jpg"
   },
   {
+    "id": "iclr-science-of-agents-panel-2027",
+    "title": "ICLR Workshop Panel: A Science of Agents",
+    "role": "Panel speaker",
+    "org": "ICLR 2027",
+    "place": "San Francisco",
+    "date": "2027-04-29"
+  },
+  {
     "id": "ai-evaluation-programme-2027",
     "title": "International Programme on AI Evaluation: Capabilities & Safety",
     "role": "Mentor",
