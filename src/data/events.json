@@ -48,6 +48,16 @@
     "image": "/images/neurips-ai-safety-social-2026.jpg"
   },
   {
+    "id": "spar-demo-day-2026",
+    "title": "SPAR Fall 2026 Demo Day",
+    "role": "Judge",
+    "org": "SPAR",
+    "place": "online",
+    "date": "2026-12-19",
+    "link": "https://sparai.org/",
+    "image": "/images/spar-demo-day-2026.png"
+  },
+  {
     "id": "iclr-science-of-agents-panel-2027",
     "title": "ICLR Workshop Panel: A Science of Agents",
     "role": "Panel speaker",

@@ -30,6 +30,10 @@ Before adding a project tile, a talk or event, an image or a page, read
 which file each thing goes in, the fields, how to size and name an image, and
 what to check before opening a PR.
 
+Every new talk or event gets an image when it is added, even while it is
+upcoming and the image is hidden. If none is at hand, ask Jess for one. Don't
+leave it out. Details are in the content guide.
+
 This file is the only agent instructions file here. There is no `CLAUDE.md`;
 do not add one.
 

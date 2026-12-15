@@ -82,11 +82,18 @@ day it starts, then moves to **Past talks, conferences & events** by itself
   (`"May 2026"`) or for a series (`"2019 - 2021"`).
 - `endDate` records when a series ended. It is not displayed and does not
   affect the Upcoming/Past split.
-- `link` makes the title a link. `image` is optional, and only past entries
-  show it: an upcoming entry can carry one already, and it appears when the
-  entry moves down to Past.
+- `link` makes the title a link. Only past entries show `image`. An upcoming
+  entry can carry one already, and it appears when the entry moves down to
+  Past.
+- **Give every new event an image when you add it**, even though it stays
+  hidden while the event is upcoming. If no image goes in now, nobody adds
+  one later, and the entry moves to Past as the only row with no thumbnail.
+  Use the event's own share image or the organiser's logo (see "Prepare an
+  image"). If neither is available, or it is unclear which to use, ask Jess
+  before you open the PR. Don't leave `image` out without asking.
 - Reuse the role wording already in the file (Speaker, Panel speaker, Host,
-  Co-host, Co-organiser, Mentor, Advisor, Expert Invitee, Guest speaker).
+  Co-host, Co-organiser, Mentor, Advisor, Expert Invitee, Guest speaker,
+  Judge).
 
 Event thumbnails are small (about 80 px wide), decorative (empty alt text) and
 hidden on narrow screens, so the row must make sense without one.
