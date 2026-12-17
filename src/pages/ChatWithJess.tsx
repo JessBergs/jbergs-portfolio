@@ -1,8 +1,13 @@
-import CalBookingPage from '../components/CalBookingPage'
+import DocRedirect from '../components/DocRedirect'
 
-// Not linked from anywhere on the site: reachable only by its URL.
+// Old URL of the business booking page, kept so links already shared still
+// work. The page now lives at /meeting-with-jess-bergs.
 const ChatWithJess = () => (
-  <CalBookingPage title="Chat with Jess" calLink="jess-bergs-dnx5up/chat-with-jess" />
+  <DocRedirect
+    title="Meeting with Jess Bergs"
+    docUrl="/meeting-with-jess-bergs"
+    destinationLabel="the booking page"
+  />
 )
 
 export default ChatWithJess
