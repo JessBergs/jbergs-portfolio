@@ -95,8 +95,10 @@ day it starts, then moves to **Past talks, conferences & events** by itself
   Co-host, Co-organiser, Mentor, Advisor, Expert Invitee, Guest speaker,
   Judge).
 
-Event thumbnails are small (about 80 px wide), decorative (empty alt text) and
-hidden on narrow screens, so the row must make sense without one.
+Event thumbnails are small (about 80 px wide) and decorative (empty alt text),
+so the row must make sense without one. They show at every screen width. The
+Past list shows the ten most recent entries; a "Show more" button reveals ten
+more at a time.
 
 ## Prepare an image
 

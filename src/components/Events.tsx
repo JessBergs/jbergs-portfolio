@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import eventsData from '../data/events.json'
 import { Event, EventsArraySchema } from '../types/Event'
 import { formatWhen, splitEvents } from '../lib/events'
@@ -61,16 +62,26 @@ export const UpcomingEvents = () => {
   )
 }
 
+// Past entries show ten at a time; the button reveals the next ten.
+const PAST_PAGE_SIZE = 10
+
 export const PastEvents = () => {
   const { past } = splitEvents(events)
+  const [shown, setShown] = useState(PAST_PAGE_SIZE)
+  const remaining = past.length - shown
   return (
     <section id="past-events" className="relative z-10">
       <h2 className="section-h2 mb-5">Past talks, conferences &amp; events</h2>
       <ul className="event-list">
-        {past.map((e) => (
+        {past.slice(0, shown).map((e) => (
           <EventRow key={e.id} event={e} upcoming={false} />
         ))}
       </ul>
+      {remaining > 0 && (
+        <button type="button" className="filter-pill event-list__more" onClick={() => setShown(shown + PAST_PAGE_SIZE)}>
+          Show {Math.min(remaining, PAST_PAGE_SIZE)} more
+        </button>
+      )}
     </section>
   )
 }
