@@ -79,7 +79,7 @@ export const PastEvents = () => {
       </ul>
       {remaining > 0 && (
         <button type="button" className="filter-pill event-list__more" onClick={() => setShown(shown + PAST_PAGE_SIZE)}>
-          Show {Math.min(remaining, PAST_PAGE_SIZE)} more
+          Show more
         </button>
       )}
     </section>
