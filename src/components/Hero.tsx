@@ -1,4 +1,5 @@
 import { Mail, GraduationCap, Linkedin, Coffee } from 'lucide-react'
+import { profile } from '../data/profile'
 
 const Hero = () => {
   return (
@@ -6,22 +7,23 @@ const Hero = () => {
       <div className="hero-id">
         <img
           className="hero-photo"
-          src={`${import.meta.env.BASE_URL}images/profile.png`}
-          alt="Jess Bergs"
+          src={`${import.meta.env.BASE_URL}${profile.image.replace(/^\//, '')}`}
+          alt={profile.name}
           width={462}
           height={456}
         />
         <h1 id="hero-title" className="hero-h1">
-          Jess Bergs
+          {profile.name}
         </h1>
 
         <p
           className="hero-role text-[1.12rem] leading-[1.5]"
           style={{ color: 'var(--color-ink-soft)', fontFamily: 'var(--font-sans)' }}
         >
-          R&amp;D Engineering Lead
+          {profile.role}
           <br />
-          Human-AI Interaction @ <span className="whitespace-nowrap">UK AISI</span>, Research Unit
+          {/* The no-break space keeps "UK AISI" on one line. */}
+          {profile.team.replace('UK AISI', 'UK\u00a0AISI')}
         </p>
 
         <ul
@@ -31,17 +33,17 @@ const Hero = () => {
           <li className="flex items-center gap-2 leading-none">
             <Mail size={18} aria-hidden="true" />
             <a
-              href="mailto:hello@jbergs.eu"
+              href={`mailto:${profile.email}`}
               className="text-sm no-underline hover:underline"
               style={{ color: 'var(--color-ink)' }}
             >
-              hello@jbergs.eu
+              {profile.email}
             </a>
           </li>
           <li className="flex items-center gap-2 leading-none">
             <Linkedin size={18} aria-hidden="true" />
             <a
-              href="https://www.linkedin.com/in/jbergs/"
+              href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm no-underline hover:underline"
@@ -53,7 +55,7 @@ const Hero = () => {
           <li className="flex items-center gap-2 leading-none">
             <GraduationCap size={18} aria-hidden="true" />
             <a
-              href="https://scholar.google.com/citations?user=jUpxHmsAAAAJ&hl=en"
+              href={profile.scholar}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm no-underline hover:underline"

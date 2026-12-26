@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import eventsData from '../data/events.json'
 import { Event, EventsArraySchema } from '../types/Event'
-import { formatWhen, splitEvents } from '../lib/events'
+import { formatWhen, isoStart, splitEvents } from '../lib/events'
 
 const validateEvents = (data: unknown): Event[] => {
   try {
@@ -27,14 +27,18 @@ const EventRow = ({ event, upcoming }: { event: Event; upcoming: boolean }) => {
   )
   return (
     <li className={`event-row${image ? ' event-row--media' : ''}`}>
-      <span className="event-row__date">{formatWhen(event, upcoming)}</span>
+      <time className="event-row__date" dateTime={isoStart(event)}>
+        {formatWhen(event, upcoming)}
+        {/* The upcoming label leaves the year out; screen readers and agents still get it. */}
+        {upcoming && !event.when && <span className="sr-only"> {event.date.slice(0, 4)}</span>}
+      </time>{' '}
       {image && (
         <span className="event-row__media">
           <img src={imageSrc(image)} alt="" loading="lazy" />
         </span>
       )}
       <span className="event-row__text">
-        {title}
+        {title}{' '}
         <span className="event-row__meta">
           <b>{event.role}</b>
           {event.with ? ` with ${event.with}` : ''}
@@ -62,12 +66,14 @@ export const UpcomingEvents = () => {
   )
 }
 
-// Past entries show ten at a time; the button reveals the next ten.
+// Past entries show ten at a time; the button reveals the next ten. The
+// prerendered HTML has no working button, so it lists them all: that is what
+// agents and no-JS readers get.
 const PAST_PAGE_SIZE = 10
 
 export const PastEvents = () => {
   const { past } = splitEvents(events)
-  const [shown, setShown] = useState(PAST_PAGE_SIZE)
+  const [shown, setShown] = useState(typeof window === 'undefined' ? past.length : PAST_PAGE_SIZE)
   const remaining = past.length - shown
   return (
     <section id="past-events" className="relative z-10">

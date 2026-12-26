@@ -2,7 +2,7 @@
 
 How to add or change what the homepage shows, where each piece goes, and how to
 get an image ready. `AGENTS.md` links here; the rules in `AGENTS.md` (public
-repo, `main` is production, noscript in sync) still apply to everything below.
+repo, `main` is production, readable by people and agents) still apply to everything below.
 
 ## Where things go
 
@@ -10,13 +10,13 @@ repo, `main` is production, noscript in sync) still apply to everything below.
 | --- | --- | --- |
 | Selected Work tiles | `src/data/projects.json` | Shape in `src/types/Project.ts` |
 | Upcoming / past talks and events | `src/data/events.json` | Shape in `src/types/Event.ts` |
-| Hero line, links, portrait | `src/components/Hero.tsx` | Mirrored in the `<noscript>` block |
-| About paragraphs | `src/components/About.tsx` | Mirrored in the `<noscript>` block |
+| Name, role, email, links, About paragraphs | `src/data/profile.ts` | Feeds the hero, About, JSON-LD and `/llms.txt` |
 | Images the site serves | `public/images/` | Referenced as `/images/<file>` |
 | Image working files | `docs/assets/<name>/` | Sources, generator scripts, candidates. Never served |
 | Screenshots for PRs | `docs/screenshots/` | Never served |
 | Pages | `src/pages/`, wired in `src/App.tsx` and `src/prerender.tsx` | See "Add a page" |
-| Text-only fallback | `<noscript>` in `index.html` | Hand-maintained copy of the visible page |
+| JSON-LD and `/llms.txt` | `src/lib/agent-readable.ts` | Built from the data files above. Never edited by hand |
+| `sitemap.xml`, `robots.txt` | `public/` | Only pages the homepage links to |
 
 The homepage order is fixed in `src/pages/Home.tsx`: About, Upcoming, Selected
 Work, Past talks.
@@ -42,14 +42,13 @@ Work, Past talks.
    - `id`, `title` and `description` are required; `id` must be unique.
    - `link` makes the whole tile a link (opens in a new tab). Leave it out for
      a tile that goes nowhere.
-   - `year` is a string: `"2026"` or a range such as `"2019-2021"`.
+   - `year` is a string: `"2026"` or a range such as `"2019-2021"`. The tile
+     doesn't show it, but screen readers and agents get it, so always set it.
    - `categories` become the filter pills above the grid. **Reuse an existing
      category** (check the file) unless a new pill is really wanted: every new
      string adds one. `tags` exists in the schema but is not rendered.
    - The image's alt text is the title.
-3. If the tile belongs in the short list crawlers see, add a line to the
-   Selected Work list in the `<noscript>` block of `index.html`.
-4. Check it (see "Check before opening a PR").
+3. Check it (see "Check before opening a PR").
 
 ## Add a talk or event
 
@@ -149,10 +148,10 @@ Only the finished file goes in `public/images/`.
 
 ## Change the hero or About copy
 
-Edit `src/components/Hero.tsx` or `src/components/About.tsx`, then make the
-same change in the `<noscript>` block in `index.html`. Also check the
-`<meta name="description">`, the `og:` tags and the JSON-LD in `index.html` if
-the role or title changed.
+Edit `src/data/profile.ts`. The hero, the About section, the JSON-LD and
+`/llms.txt` all follow. Links in the About paragraphs are written
+`[text](url)`. If the role or title changed, also check `jobTitle` in the same
+file and the description and `og:` tags in `src/prerender.tsx`.
 
 ## Add a page
 
@@ -162,6 +161,8 @@ the role or title changed.
    in `src/prerender.tsx` in three places: the `<Route>` list, the
    `PRERENDER_LINKS` set and `TITLES`. A page that only redirects elsewhere
    also goes in `REDIRECTS`.
+4. If the homepage links to the page, add it to `public/sitemap.xml` and to the
+   links in `src/lib/agent-readable.ts`. If it is meant to be unlisted, don't.
 
 ## Check before opening a PR
 
@@ -178,8 +179,9 @@ npm run build                          # type-check, build, prerender
   heading with the right date label.
 - New image: confirm it loads (a wrong path shows the pastel placeholder, not
   an error) and check its size on disk.
-- If the hero, About copy or featured work changed, the `<noscript>` block
-  changed too.
+- Look at it as an agent would, after `npm run build`: read `dist/llms.txt` from
+  top to bottom, and check that the new content is in `dist/index.html` with its
+  full date. `/llms.txt` only exists in a build, not under `npm run dev`.
 - A before/after screenshot in `docs/screenshots/` is welcome for visual
   changes.
 

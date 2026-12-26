@@ -10,6 +10,8 @@ import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import TaispTips from './pages/TaispTips'
 import TaisReadingRecs from './pages/TaisReadingRecs'
+import { profile, SITE_URL } from './data/profile'
+import { jsonLd } from './lib/agent-readable'
 
 // Routes to emit as static HTML so bots (e.g. Google's OAuth branding review)
 // and direct loads get real content, not an empty SPA shell.
@@ -38,6 +40,33 @@ const REDIRECTS: Record<string, string> = {
     'https://docs.google.com/document/d/16mgteN0F91wML5sPbwCWzgaNhK3IQLUn3G2h-fthH7I/edit',
 }
 
+const meta = (props: Record<string, string>) => ({ type: 'meta', props })
+const link = (props: Record<string, string>) => ({ type: 'link', props })
+
+const headline = `${profile.role} @ UK AISI`
+
+// The profile metadata goes on the homepage only, so no other page claims to be Jess's profile.
+const homeHead = () => [
+  meta({ name: 'description', content: `${profile.name} – ${headline}` }),
+  meta({ property: 'og:title', content: `${profile.name} | Human-AI Interaction @ UK AISI` }),
+  meta({ property: 'og:description', content: headline }),
+  link({ rel: 'canonical', href: `${SITE_URL}/` }),
+  link({ rel: 'alternate', type: 'text/markdown', href: '/llms.txt', title: 'This site as one plain-text file' }),
+  {
+    type: 'script',
+    // "<" is escaped so no text in the data can close the script tag.
+    props: { type: 'application/ld+json', children: JSON.stringify(jsonLd()).replace(/</g, '\\u003c') },
+  },
+]
+
+const headElements = (url: string) =>
+  new Set([
+    meta({ name: 'author', content: profile.alternateName }),
+    meta({ property: 'og:type', content: 'website' }),
+    ...(url === '/' ? homeHead() : [meta({ property: 'og:title', content: TITLES[url] ?? TITLES['/'] })]),
+    ...(REDIRECTS[url] ? [meta({ 'http-equiv': 'refresh', content: `0;url=${REDIRECTS[url]}` })] : []),
+  ])
+
 export async function prerender(data: { url?: string } = {}) {
   const url = data.url || '/'
   const html = renderToString(
@@ -64,14 +93,7 @@ export async function prerender(data: { url?: string } = {}) {
     head: {
       lang: 'en',
       title: TITLES[url] ?? TITLES['/'],
-      elements: REDIRECTS[url]
-        ? new Set([
-            {
-              type: 'meta',
-              props: { 'http-equiv': 'refresh', content: `0;url=${REDIRECTS[url]}` },
-            },
-          ])
-        : undefined,
+      elements: headElements(url),
     },
   }
 }

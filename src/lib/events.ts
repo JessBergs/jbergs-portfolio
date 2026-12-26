@@ -14,6 +14,9 @@ export const splitEvents = (events: Event[], today: string = todayIso()) => {
   return { upcoming, past }
 }
 
+/** The start for machines: the exact day, or only the month for a series or a day that is not fixed. */
+export const isoStart = (e: Event) => (e.when || e.endDate ? e.date.slice(0, 7) : e.date)
+
 // Three-letter months by hand: Intl's en-GB short month is "Sept", and the lists use "Sep".
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
