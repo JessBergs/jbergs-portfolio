@@ -45,11 +45,8 @@ const link = (props: Record<string, string>) => ({ type: 'link', props })
 
 const headline = `${profile.role} @ UK AISI`
 
-// The profile metadata goes on the homepage only, so no other page claims to be Jess's profile.
+// Homepage only, so no other page claims to be Jess's profile.
 const homeHead = () => [
-  meta({ name: 'description', content: `${profile.name} – ${headline}` }),
-  meta({ property: 'og:title', content: `${profile.name} | Human-AI Interaction @ UK AISI` }),
-  meta({ property: 'og:description', content: headline }),
   link({ rel: 'canonical', href: `${SITE_URL}/` }),
   link({ rel: 'alternate', type: 'text/markdown', href: '/llms.txt', title: 'This site as one plain-text file' }),
   {
@@ -61,9 +58,12 @@ const homeHead = () => [
 
 const headElements = (url: string) =>
   new Set([
+    meta({ name: 'description', content: `${profile.name} – ${headline}` }),
     meta({ name: 'author', content: profile.alternateName }),
+    meta({ property: 'og:title', content: `${profile.name} | Human-AI Interaction @ UK AISI` }),
+    meta({ property: 'og:description', content: headline }),
     meta({ property: 'og:type', content: 'website' }),
-    ...(url === '/' ? homeHead() : [meta({ property: 'og:title', content: TITLES[url] ?? TITLES['/'] })]),
+    ...(url === '/' ? homeHead() : []),
     ...(REDIRECTS[url] ? [meta({ 'http-equiv': 'refresh', content: `0;url=${REDIRECTS[url]}` })] : []),
   ])
 

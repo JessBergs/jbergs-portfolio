@@ -18,12 +18,9 @@ const Footer = () => {
           >
             Contact
           </a>
-          <a
-            href="/llms.txt"
-            className="no-underline hover:underline"
-            style={{ color: 'var(--color-ink-mute)' }}
-          >
-            Plain-text version (llms.txt)
+          {/* Not shown on the page: this is how agents and screen readers find the file. */}
+          <a href="/llms.txt" className="sr-only" tabIndex={-1}>
+            Plain-text version of this site (llms.txt)
           </a>
         </p>
       </div>
