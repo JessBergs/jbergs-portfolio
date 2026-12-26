@@ -18,10 +18,6 @@ const Footer = () => {
           >
             Contact
           </a>
-          {/* Not shown on the page: this is how agents and screen readers find the file. */}
-          <a href="/llms.txt" className="sr-only" tabIndex={-1}>
-            Plain-text version of this site (llms.txt)
-          </a>
         </p>
       </div>
     </footer>

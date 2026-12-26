@@ -33,8 +33,7 @@ events) in one go.
 
 - **One source, several outputs.** `src/data/profile.ts`, `projects.json` and
   `events.json` feed the visible page, the JSON-LD in the `<head>` and
-  `/llms.txt` (the whole site as one Markdown file, linked from the footer for
-  agents and screen readers only).
+  `/llms.txt` (the whole site as one Markdown file, linked from the `<head>`).
   Never hand-write a second copy of the content for agents: copies drift.
 - **New kind of content or new field?** Add it to `src/lib/agent-readable.ts` in
   the same PR, so it reaches the JSON-LD and `/llms.txt` too.
@@ -44,8 +43,9 @@ events) in one go.
 - **Say it in text.** Give full dates with the year (`<time dateTime>`), name
   roles and places, and never leave a fact only in an image, an icon or a
   colour. If the design leaves something out, keep it as `sr-only` text.
-- **Nothing made for agents is visible on the page.** Put it in the metadata, in
-  `/llms.txt` or in `sr-only` text. No visible links, labels or sections for them.
+- **Nothing made for agents is visible on the page.** Put it in the metadata or in
+  `/llms.txt`. No links, labels or sections for them in the page body, and no
+  hidden links either: search engines can treat those as spam.
 - **Unlisted pages stay unlisted.** `/llms.txt` and `sitemap.xml` name only pages
   the homepage links to. `/meeting-with-jess-bergs` is unlisted on purpose.
 
