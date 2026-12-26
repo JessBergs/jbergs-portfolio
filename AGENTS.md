@@ -23,6 +23,34 @@ Jess's private working context does not go in it:
 If a change only makes sense with private context, record the *decision* and
 leave the context out.
 
+## Always optimise for people and for agents
+
+Much of this site's readership is agents that someone pointed at
+www.jbergs.eu. Every change must work well for both readers: a person looking
+at the page, and an agent that fetches one URL, runs no JavaScript and wants
+the whole picture (who Jess is, all projects, what is upcoming, all past
+events) in one go.
+
+- **One source, several outputs.** `src/data/profile.ts`, `projects.json` and
+  `events.json` feed the visible page, the JSON-LD in the `<head>` and
+  `/llms.txt` (the whole site as one Markdown file, linked from the `<head>`).
+  Never hand-write a second copy of the content for agents: copies drift.
+- **New kind of content or new field?** Add it to `src/lib/agent-readable.ts` in
+  the same PR, so it reaches the JSON-LD and `/llms.txt` too.
+- **Everything is in the prerendered HTML.** Content behind a button, tab,
+  filter or fetch must still be in `dist/index.html`. The past events list is
+  the pattern: visitors see ten, the HTML has them all.
+- **Say it in text.** Give full dates with the year (`<time dateTime>`), name
+  roles and places, and never leave a fact only in an image, an icon or a
+  colour. If the design leaves something out, keep it as `sr-only` text.
+- **Nothing made for agents is visible on the page.** Put it in the metadata or in
+  `/llms.txt`. No links, labels or sections for them in the page body, and no
+  hidden links either: search engines can treat those as spam.
+- **Unlisted pages stay unlisted.** `/llms.txt` and `sitemap.xml` name only pages
+  the homepage links to. `/meeting-with-jess-bergs` is unlisted on purpose.
+
+Check both readers before opening a PR; the steps are in the content guide.
+
 ## Adding or changing content
 
 Before adding a project tile, a talk or event, an image or a page, read
@@ -65,9 +93,3 @@ chunk — keep everything Vite emits as-is.
   variables). Those are generated primitives — extend them through the
   wrappers in `src/components/`, and import via the `@/` aliases.
 - Routes are pages under `src/pages/`, wired up in `src/App.tsx`.
-- **The `<noscript>` block in `index.html` is a text-only copy of the visible
-  page** (hero line, About paragraphs, Selected Work list, contact). Crawlers and
-  no-JS readers see it, and a plain fetch of the site returns it. When the hero,
-  About copy or featured projects change, update the noscript block in the same
-  PR so the two never drift. Comments in `index.html` and `About.tsx` point at
-  each other.

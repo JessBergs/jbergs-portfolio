@@ -32,7 +32,11 @@ const ProjectCard = ({ project, selectedCategories, onToggleCategory }: ProjectC
       )}
       <div className="project-card__body">
         <h3 className="project-card__title">{project.title}</h3>
-        <p className="project-card__desc">{project.description}</p>
+        <p className="project-card__desc">
+          {/* The tile leaves the year out; screen readers and agents still get it. */}
+          {project.year && <span className="sr-only">{project.year}. </span>}
+          {project.description}
+        </p>
         {project.categories && project.categories.length > 0 && (
           <div className="project-card__tags">
             {project.categories.map((c) => {
